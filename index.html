@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Data Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f3f5fa;
+    color: #253047;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header p {
+    color: #cbd5e1;
+    margin-top: 6px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0000000b;
+    border: 1px solid #e5e7eb;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.card h2 {
+    font-size: 30px;
+    margin-top: 12px;
+    color: #1e40af;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.form-card h2,
+.table-card h2 {
+    margin-bottom: 22px;
+    font-size: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 15px 0 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dbe1eb;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+}
+
+.btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.primary:hover {
+    background: #1d4ed8;
+}
+
+.search {
+    margin-bottom: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 580px;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.action {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.edit {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.delete {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    margin-top: 35px;
+}
+
+@media(max-width: 850px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Student Management System</h1>
+        <p>Manage student records with ease</p>
+    </div>
+    <div>ADMIN DASHBOARD</div>
+</header>
+
+<div class="container">
+
+    <div class="section-title">
+        <h2>Dashboard Overview</h2>
+        <p style="color:#64748b;margin-top:6px;">
+            Welcome! Manage your student information.
+        </p>
+    </div>
+
+    <div class="stats">
+        <div class="card">
+            <p>Total Students</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Average Marks</p>
+            <h2 id="average">0%</h2>
+        </div>
+
+        <div class="card">
+            <p>Passed Students</p>
+            <h2 id="passed">0</h2>
+        </div>
+    </div>
+
+    <div class="main-grid">
+
+        <div class="card form-card">
+            <h2 id="formTitle">Add New Student</h2>
+
+            <form id="studentForm">
+
+                <label>Student Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter student name" required>
+
+                <label>Student ID</label>
+                <input type="text" id="studentId"
+                    placeholder="e.g. STU101" required>
+
+                <label>Course</label>
+                <select id="course" required>
+                    <option value="">Select Course</option>
+                    <option>Computer Science</option>
+                    <option>Data Analytics</option>
+                    <option>Information Technology</option>
+                    <option>Business Administration</option>
+                </select>
+
+                <label>Marks (0-100)</label>
+                <input type="number" id="marks"
+                    min="0" max="100"
+                    placeholder="Enter marks" required>
+
+                <button class="btn primary" type="submit"
+                    id="submitBtn">Add Student</button>
+            </form>
+        </div>
+
+        <div class="card table-card">
+            <h2>Student Records</h2>
+
+            <input type="text" id="search"
+                class="search"
+                placeholder="Search by name, ID or course...">
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>ID</th>
+                            <th>Course</th>
+                            <th>Marks</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentList"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>Student Data Management System | Designed with HTML, CSS & JavaScript</p>
+    <p style="margin-top:6px;">© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+let students = JSON.parse(
+    localStorage.getItem("students")
+) || [];
+
+let editIndex = -1;
+
+const form = document.getElementById("studentForm");
+
+function saveData() {
+    localStorage.setItem("students", JSON.stringify(students));
+}
+
+function updateDashboard() {
+    const total = students.length;
+
+    const average = total
+        ? students.reduce((sum, s) => sum + s.marks, 0) / total
+        : 0;
+
+    const passed = students.filter(s => s.marks >= 40).length;
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("average").textContent =
+        average.toFixed(1) + "%";
+    document.getElementById("passed").textContent = passed;
+}
+
+function renderStudents(query = "") {
+    const list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    const filtered = students
+        .map((student, index) => ({ student, index }))
+        .filter(({ student }) =>
+            [student.name, student.id, student.course]
+                .some(value => value.toLowerCase().includes(query.toLowerCase()))
+        );
+
+    if (filtered.length === 0) {
+        list.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align:center;padding:25px;">
+                    No student records found.
+                </td>
+            </tr>`;
+    }
+
+    filtered.forEach(({ student: s, index }) => {
+        const status = s.marks >= 40 ? "Pass" : "Fail";
+
+        const row = document.createElement("tr");
+
+        [s.name, s.id, s.course, s.marks + "%", status]
+            .forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+        const actions = document.createElement("td");
+
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.className = "action edit";
+        edit.onclick = () => editStudent(index);
+
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.className = "action delete";
+        del.onclick = () => deleteStudent(index);
+
+        actions.append(edit, del);
+        row.appendChild(actions);
+        list.appendChild(row);
+    });
+
+    updateDashboard();
+}
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const id = document.getElementById("studentId").value.trim();
+    const course = document.getElementById("course").value;
+    const marks = Number(document.getElementById("marks").value);
+
+    if (!name || !id || !course || marks < 0 || marks > 100) {
+        alert("Please enter valid student information.");
+        return;
+    }
+
+    const duplicate = students.some((s, i) =>
+        s.id.toLowerCase() === id.toLowerCase() && i !== editIndex
+    );
+
+    if (duplicate) {
+        alert("This Student ID already exists.");
+        return;
+    }
+
+    const student = { name, id, course, marks };
+
+    if (editIndex === -1) {
+        students.push(student);
+    } else {
+        students[editIndex] = student;
+    }
+
+    saveData();
+    form.reset();
+    editIndex = -1;
+
+    document.getElementById("formTitle").textContent = "Add New Student";
+    document.getElementById("submitBtn").textContent = "Add Student";
+
+    renderStudents(document.getElementById("search").value);
+});
+
+function editStudent(index) {
+    const s = students[index];
+
+    document.getElementById("name").value = s.name;
+    document.getElementById("studentId").value = s.id;
+    document.getElementById("course").value = s.course;
+    document.getElementById("marks").value = s.marks;
+
+    editIndex = index;
+
+    document.getElementById("formTitle").textContent = "Edit Student";
+    document.getElementById("submitBtn").textContent = "Update Student";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deleteStudent(index) {
+    if (confirm("Are you sure you want to delete this student?")) {
+        students.splice(index, 1);
+        saveData();
+        renderStudents(document.getElementById("search").value);
+    }
+}
+
+document.getElementById("search").addEventListener("input", e => {
+    renderStudents(e.target.value);
+});
+
+renderStudents();
+</script>
+
+</body>
+</html>
